@@ -138,8 +138,7 @@ func (c *ModelCatalogSyncer) MinTierFor(model string) string {
 	switch strings.TrimSpace(model) {
 	case "gemini-carbon":
 		return "ultra"
-	case "gemini-neon":
-		return "pro"
+
 	default:
 		return "free"
 	}
@@ -338,6 +337,9 @@ func ParseModelsCatalogJSON(raw []byte) ([]ModelSpec, string, error) {
 		if name == "" {
 			name = id
 		}
+		if id == "gemini-neon" {
+    minTier = "free"
+}
 		ctxWin := m.ContextWindow
 		if ctxWin <= 0 {
 			ctxWin = 128000
