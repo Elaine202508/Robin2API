@@ -13,10 +13,15 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.24'
-      - name: Build Go core for Android
+      - name: Build Go core for Android (Native NDK)
         run: |
+          NDK="${ANDROID_NDK_LATEST_HOME:-${ANDROID_NDK_HOME:-${ANDROID_NDK_ROOT}}}"
+          if [ -z "$NDK" ]; then
+            NDK=$(ls -d /usr/local/lib/android/sdk/ndk/* | sort -V | tail -n 1)
+          fi
+          CC="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang"
           mkdir -p android/app/src/main/jniLibs/arm64-v8a
-          GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -tags robin_android -trimpath -ldflags="-s -w" -o android/app/src/main/jniLibs/arm64-v8a/librobin2api.so ./cmd/robin2api
+          GOOS=android GOARCH=arm64 CGO_ENABLED=1 CC="$CC" go build -trimpath -ldflags="-s -w" -o android/app/src/main/jniLibs/arm64-v8a/librobin2api.so ./cmd/robin2api
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
