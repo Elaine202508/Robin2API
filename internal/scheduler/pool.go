@@ -142,8 +142,6 @@ func defaultMinTierForModel(model string) string {
 	switch model {
 	case "gemini-carbon":
 		return "ultra"
-	case "gemini-neon":
-		return "pro"
 	default:
 		return "free"
 	}
