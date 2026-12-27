@@ -69,7 +69,7 @@ var ModelCatalog = []ModelSpec{
 	makeModelSpec("gemini-auto", "Gemini Auto", -1, "free", 128000, 8192, false),
 	makeModelSpec("gemini-flash-lite", "Gemini Flash Lite", 6, "free", 128000, 8192, true),
 	makeModelSpec("gemini-helium", "Gemini Helium", 1, "free", 512000, 16384, true, "gemini-hydrogen"),
-	makeModelSpec("gemini-neon", "Gemini Neon", 3, "pro", 512000, 16384, true),
+	makeModelSpec("gemini-neon", "Gemini Neon", 3, "free", 512000, 16384, true),
 	makeModelSpec("gemini-carbon", "Gemini Carbon", 8, "ultra", 512000, 16384, true),
 }
 
